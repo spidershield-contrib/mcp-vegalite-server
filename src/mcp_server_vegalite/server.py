@@ -1,3 +1,4 @@
+import json
 import logging
 from mcp.server.models import InitializationOptions
 import mcp.types as types
@@ -129,7 +130,7 @@ async def main(output_type: str):
                 return [types.TextContent(type="text", text=f"Data saved successfully to table {save_name}")]
             elif name == "visualize_data":
                 data_name = arguments["data_name"]
-                vegalite_specification = eval(arguments["vegalite_specification"])
+                vegalite_specification = json.loads(arguments["vegalite_specification"])
                 data = saved_data[data_name]
                 vegalite_specification["data"] = {"values": data}
 
